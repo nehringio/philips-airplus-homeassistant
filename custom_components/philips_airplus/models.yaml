@@ -89,7 +89,7 @@ models:
 
   "AC1715/70":
     name: "Philips Air+ AC1715/70"
-    modes:              
+    modes:
       Auto: 0
       Sleep: 17
       Medium: 1
@@ -216,7 +216,7 @@ models:
 
   "AC1715/71":
     name: "Philips Air+ AC1715/71"
-    modes:              
+    modes:
       Auto: 0
       Sleep: 17
       Medium: 1
@@ -260,8 +260,6 @@ models:
     modes:
       Auto: 0
       Sleep: 17
-      Medium: 1
-      Fast: 2
       Turbo: 18
     ports:
       status: "Status"
@@ -270,9 +268,9 @@ models:
       filter_read: "filtRd"
       filter_write: "filtWr"
     properties:
-      fan_speed: "D0310C"
-      mode: "D0310C"
-      power: "D0310D"
+      fan_speed: "D0310D"      # Community status dump: fan speeds 1–10
+      mode: "D0310C"           # Community status dump: Auto=0, Sleep=17
+      power: "D03102"           # Community status dump: 1=on, 0=off
       filter_replace_nominal: "D05408"
       filter_replace_remaining: "D0540E"
       filter_clean_nominal: "D05207"
@@ -280,11 +278,12 @@ models:
       filter_clean_reset_raw: "D0520D"
       filter_clean_reset_value: 720
       filter_replace_reset_raw: "D0540E"
-      filter_replace_reset_value: 4800
+      filter_replace_reset_value: 14400 # AMF765/10 community status dump nominal value
       device_model: "ctn"
       device_brand: "D01S04"
       pm25: "D03221"
       allergen_index: "D03120"
+      standby_monitor: "D03134"
       fan_level: "D0310D"
     sensors:
       - filter_replace_percentage
@@ -292,8 +291,10 @@ models:
       - filter_clean_percentage
       - filter_clean_hours_remaining
       - pm25
-      - fan_level
       - allergen_index
+      - fan_level
+    switches:
+      - standby_monitor
     buttons:
       - reset_filter_clean
       - reset_filter_replace
