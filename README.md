@@ -10,7 +10,7 @@ Custom integration for Philips Air+ air purifiers. It communicates with the Phil
 - Maintenance resets via buttons or HA services
 - Real-time updates via MQTT subscription
 - Air quality sensors: PM2.5 concentration and allergen index
-- Standby monitor support for AC0651/10
+- Standby monitor support for AC0651/10 and AMF765/10
 
 ## Supported Devices
 
@@ -22,10 +22,11 @@ Custom integration for Philips Air+ air purifiers. It communicates with the Phil
 | AC1715/11 | Auto, Medium, Sleep, Fast, Turbo | Yes | Yes | PM2.5, Allergen Index | No |
 | AC1715/70 | Auto, Medium, Sleep, Fast, Turbo | Yes | Yes | PM2.5 | No |
 | AC1715/71 | Auto, Sleep, Medium, Fast, Turbo | Yes | Yes | PM2.5 | No |
+| AMF765/10 | Auto, Sleep, Turbo | Yes (1–10) | Yes | PM2.5, Allergen Index | Yes |
 
 Other Air+ models sharing the same MQTT protocol may work but are untested. New models can be added via `models.yaml` without code changes.
 
-Before installing this integration, check whether your device is already supported by [kongo09/philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap). If it is listed there, you may be able to confirm the model and protocol details there first, which makes setup and troubleshooting easier.
+Before installing this integration, check whether your device is already supported by [kongo09/philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap). If it is listed there, that project may provide additional local protocol support.
 
 ## Installation
 
@@ -76,7 +77,7 @@ For accounts registered via **Philips Air+** only.
 Notes:
 
 - On desktop browsers, the `com.philips.air://...` request will fail to open. This is expected.
-- You can paste the full redirect URL or just the code value; the integration extracts the code automatically.
+- You can paste the full redirect URL or just the code into the integration; it extracts the code automatically.
 - If the token expires, go to Integration > Configure and re-authenticate. No need to remove and re-add the integration.
 
 ## Services
@@ -90,14 +91,14 @@ Both accept an optional `device_uuid` parameter to target a specific device when
 
 ## Architecture
 
-All device-specific behavior is driven by `models.yaml`. Each model entry declares its MQTT properties, preset modes, and which sensors, switches, and buttons to create. Adding support for a new model requires only a new entry in `models.yaml`.
+All device-specific behavior is driven by `models.yaml`. Each model entry declares its MQTT properties, preset modes, and which sensors, switches, and buttons to create. Adding support for a new model does not require code changes.
 
-Entities are registered lazily: the integration waits for the device to report its model identifier over MQTT before creating entities, so `device_info` can contain the correct model name from the start.
+Entities are registered lazily: the integration waits for the device to report its model identifier over MQTT before creating entities, so `device_info` contains the correct model name from the start.
 
 ## Contributions
 
 Thanks to:
-- @vkostakos 
+- @vkostakos
 - @markusstephany
 - @renaudallard — the email OTP authentication flow is adapted from the [Philips HomeID integration](https://github.com/renaudallard/homeassistant_philips_homeid)
 - @rgpublic — AC1715/11 model configuration
